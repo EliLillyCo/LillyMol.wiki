@@ -140,7 +140,7 @@ unique_rows -c 1 -c 2 input.dat
 
 **Explanation:**
 
-Check input.dat file unique rows. The unique rows will be displayed in the shell window
+Check input.dat file for unique rows based on values in column 1 and 2. The unique rows will be displayed in the shell window
 
 **Shell output:**
 
@@ -184,7 +184,7 @@ Structure file utility to clean up SMILES files and filter on specific criteria.
 
 **Sample 1:**
  
-fileconv -Y dbg -B 100 -a input.smi 
+fileconv -Y dbg -B 100 -S -a input.smi 
 
 **Explanation:**
 
