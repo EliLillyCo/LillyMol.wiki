@@ -1,5 +1,3 @@
-Welcome to the LillyMol wiki!
-
 # Instruction for LillyMol
 
 ## Glossary
@@ -333,13 +331,8 @@ tsubstructure
 **Description:** 
 
 Defines synthetic routes for input chemical structures by deconstructing input molecules into reactants using a set of known reactions templates. Conceptually, the inverse process of chemical reaction synthesis as implemented by tool trxn. 
+
 Author/Owner: C3/Eli Lilly and Co 
-
-**Dependency:**
-
-This module depends on BerkeleyDB (6.1.26)
-
-ie. export LD_LIBRARY_PATH=${C3TK_RTL_BERKELEYDB}/db-6.1.26/usr/lib:${LD_LIBRARY_PATH}
 
 **Sample 1:** 
 
