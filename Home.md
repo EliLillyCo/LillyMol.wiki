@@ -43,11 +43,11 @@ Merge identical chemical structures to one common name in a SMILES file (also se
 
 **Sample 1:**
 
-common_names input1.smi input2.smi -S ./output -r 10000 -D + -v
+common_names input1.smi input2.smi -S ./output -s 10000 -r 10000 -D + -v
 
 **Explanation:** 
 
-Find all compounds in input1.smi and input2.smi with common structure and different name; write them to file output.smi with new name consisting of old names separated by a "+" symbol; report progress every 10000 rows (-r 10000)
+Find all compounds in input1.smi and input2.smi with common structure and different name; write them to file output.smi with new name consisting of old names separated by a "+" symbol; maximum number of molecules to process is 10000 (-s 10000); report progress every 10000 rows (-r 10000)
 
 **Shell output:**
 
