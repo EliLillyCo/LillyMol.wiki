@@ -374,6 +374,25 @@ Perform reaction in ./2.1.2_Carboxylic_acid_+_amine_condensation_FROM_amines_AND
 
 trxn
 
+### 12. iwdemerit
+
+**Description:** 
+
+Computes demerit of a molecule. 
+
+Author/Owner: C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+retrosynthesis -Y all -X kg -X kekule -X ersfrm -a 2 -q f -v -R 1 -I CentroidRxnSmi_1 -P UST:AZUCORS -M ncon -M ring -M unsat -M arom 10Cmpds.smi
+
+**Explanation:**
+
+Looks for synthesis paths for the molecules in 10Cmpds.smi using the reaction signatures in CentroidRxnSmi_1. Various standardization flags (-Y, -X, -q, -P, -M options). Require at least 2 heavy atoms in fragments (-a), verbose (-v), centroid radius 1 (-R).
+
+**Help command:**
+
+iwdemerit
 
 
 
