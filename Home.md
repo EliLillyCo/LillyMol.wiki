@@ -380,7 +380,7 @@ trxn
 
 Computes demerit of a molecule. 
 
-Author/Owner: C3/Eli Lilly and Co 
+**Author/owner:** C3/Eli Lilly and Co 
 
 **Sample 1:** 
 
