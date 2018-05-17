@@ -384,11 +384,12 @@ Author/Owner: C3/Eli Lilly and Co
 
 **Sample 1:** 
 
-retrosynthesis -Y all -X kg -X kekule -X ersfrm -a 2 -q f -v -R 1 -I CentroidRxnSmi_1 -P UST:AZUCORS -M ncon -M ring -M unsat -M arom 10Cmpds.smi
+iwdemerit -A D -A I -S foo -G - -f 99999  -t -W imp2exp -W maxe=1 -E autocreate -q F:../../data/query/PAINS/queries_latest -O hard -W dnv=0 -W slist  -i smi pubchem_example.smi
 
 **Explanation:**
 
-Looks for synthesis paths for the molecules in 10Cmpds.smi using the reaction signatures in CentroidRxnSmi_1. Various standardization flags (-Y, -X, -q, -P, -M options). Require at least 2 heavy atoms in fragments (-a), verbose (-v), centroid radius 1 (-R).
+Compute the demerits for the molecules in the pubchem_example.smi (-i smi pubchem_example.smi) using the queries_latest query file (-q F:../../data/query/PAINS/queries_latest). The non rejected (-G) structures will be save into the foo.demerit (-S foo). Using Daylight aromaticity definitions (-A D) and enable input of aromatic structures (-A I). Molecules are rejected when they have 9999 demerits (-f 9999). Append demerit text to molecule names (-t). Make implicit hydrogen explicit (-W imp2exp), maximum number of substructure queries to identity is 1 (-W maxe=1), use value 0 in the query file as the demerit score (-W dnv=0) and write a sorted list of demerit values and resons (-W slist). Skip all the hard coded substructure queries (-O hard).  
+
 
 **Help command:**
 
