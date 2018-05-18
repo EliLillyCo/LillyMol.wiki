@@ -378,7 +378,7 @@ trxn
 
 **Description:** 
 
-Computes demerit of a molecule. 
+Computes demerit of a molecule. In this context demerits refers to non-desirable molecular structure characteristics/features.
 
 **Author/owner:** C3/Eli Lilly and Co 
 
@@ -388,7 +388,7 @@ iwdemerit -A D -A I -S foo -G - -f 99999 -t -W imp2exp -W maxe=1 -E autocreate -
 
 **Explanation:**
 
-Compute the demerits for the molecules in the pubchem_example.smi (-i smi pubchem_example.smi) using the queries_latest query file (-q F:PAINS/queries_latest). The non rejected (-G) structures will be save into the foo.demerit (-S foo). Using Daylight aromaticity definitions (-A D) and enable input of aromatic structures (-A I). Molecules are rejected when they have 9999 demerits (-f 9999). Append demerit text to molecule names (-t). Make implicit hydrogen explicit (-W imp2exp), maximum number of substructure queries to identity is 1 (-W maxe=1), use value 0 in the query file as the demerit score (-W dnv=0) and write a sorted list of demerit values and resons (-W slist). Skip all the hard coded substructure queries (-O hard).  
+Compute the demerits for the molecules in pubchem_example.smi (-i smi pubchem_example.smi) using the queries_latest query file (-q F:PAINS/queries_latest). The good, non-rejected (-G) structures will be written into foo.demerit (-S foo). Use Daylight aromaticity definitions (-A D) and enable input of aromatic structures (-A I). Molecules are rejected when they have 9999 or higher demerits (-f 9999). Append demerit text to molecule names (-t). Make implicit hydrogen explicit (-W imp2exp), maximum number of substructure queries to identity is 1 (-W maxe=1), use value 0 in the query file as the demerit score (-W dnv=0) and write a sorted list of demerit values and reasons (-W slist). Skip all the hard coded substructure queries (-O hard).  
 
 
 **Help command:**
