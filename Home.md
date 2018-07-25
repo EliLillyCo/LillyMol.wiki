@@ -440,3 +440,64 @@ Write unique smiles for the smiles in the pubchem_example.smi
 preferred_smiles
 
 
+### 14. rotatable_bonds
+
+**Description:** 
+
+Calculate the rotatable bonds in the modules
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+rotatable_bonds.sh pubchem_example.smi
+
+**Explanation:**
+
+Calculate the rotatable bonds for molecules in the pubchem_example.smi
+
+
+**Help command:**
+
+rotatable_bonds
+
+### 15. concat_files
+
+**Description:** 
+
+Concatenates descriptor files by joining on identifiers
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+concat_files t1.1 t1.2
+
+**Explanation:**
+
+Concatenates the descriptor files t1.1 and t1.2 based on the identifier
+
+**Help command:**
+
+concat_files
+
+### 16. msort
+
+**Description:** 
+
+Sorts a molecule file by various criteria
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+msort -a pubchem_example.smi
+
+**Explanation:**
+
+Sort the molecule file pubchem_example.smi based on the number of atoms the molecule has (-a)
+
+**Help command:**
+
+msort
+
