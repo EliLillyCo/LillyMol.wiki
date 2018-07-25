@@ -396,4 +396,47 @@ Compute the demerits for the molecules in pubchem_example.smi (-i smi pubchem_ex
 iwdemerit
 
 
+Release 2
+### 13. random_smiles
+
+**Description:** 
+
+Generate random smiles based on input smiles.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+random_smiles.sh -n 5 -a -e -A D -v pubchem_example.smi
+
+**Explanation:**
+
+Generate 5 new random smiles (-n 5) based on the smiles in pubchem_examples.smi using Daylight aromaticity(-A D). Append permutation number to name (-a) and echo initial molecule (-e) 
+
+
+**Help command:**
+
+random_smiles
+
+### 13. preferred_smiles
+
+**Description:** 
+
+Write either unique smiles (if interpretable) or non aromatic unique form.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+preferred_smiles.sh pubchem_example.smi
+
+**Explanation:**
+
+Write unique smiles for the smiles in the pubchem_example.smi
+
+
+**Help command:**
+
+preferred_smiles
+
 
