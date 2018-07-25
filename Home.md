@@ -501,3 +501,22 @@ Sort the molecule file pubchem_example.smi based on the number of atoms the mole
 
 msort
 
+### 17. tp_first_pass
+
+**Description:** 
+
+Runs molecules through the Lilly medchem rules, skip to next molecule upon crossing a threshold or instant kill rule 
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+tp_first_pass -C 20 -i smi -o smi -a -L bad0 -S ok0 pubchem_example.smi -v
+
+**Explanation:**
+
+Filter the input smile file (-i smi) pubchem_example.smi with maximum atom count 20 (-C 20). Write molecules to the smile file (-o smi) bad0.smi (-L bad0) if the molecule atom count is large than 20, otherwise write the molecules to the ok0.smi (-S ok0)
+
+**Help command:**
+
+tp_first_pass
