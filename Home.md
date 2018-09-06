@@ -70,11 +70,11 @@ Fetches records from one file based on identifiers in another file
 
 **Sample 1:** 
 
-fetch_smiles_quick -c 1 -C 2 -X notInRecord -Y notInIdentifier record.w  identifier.smi
+fetch_smiles_quick -j -c 1 -C 2 -X notInRecord -Y notInIdentifier record.w structures.smi
 
 **Explanation:**
 
-Fetches records from record.w file to identifier.smi file based on common identifiers. The matched records (column 1 in record.w and column 2 in identifier.smi) will be displayed in the shell window. The list of unmatched identifiers will be saved in the notInRecord file. The list of unmatched records will be saved in the notInIdentifier file.
+Fetches records from record.w file to identifier.smi file based on common identifiers. The matched records (column 1 in record.w and column 2 in structures.smi) will be displayed in the shell window. The list of unmatched identifiers will be saved in the notInRecord file. The list of unmatched records will be saved in the notInIdentifier file. The generated identifier file is a descriptor file without header record(-j).
 
 **Shell output:** (matched record)
 
