@@ -43,7 +43,7 @@ Merge identical chemical structures to one common name in a SMILES file (also se
 
 **Sample 1:**
 
-common_names input1.smi input2.smi -S ./output -s 10000 -r 10000 -D + -v
+common_names -S ./output -s 10000 -r 10000 -D + -v input1.smi input2.smi
 
 **Explanation:** 
 
@@ -103,7 +103,7 @@ Filters out duplicate chemical structures based on unique smiles
 
 **Sample 1:**
 
-unique_molecules -S unique input.smi -D duplicate -v -l
+unique_molecules -S unique -D duplicate -v -l input.smi
 
 **Explanation:**
 
@@ -196,7 +196,7 @@ Molecule information
     
 **Sample 2:** 
 
-fileconv -F 6 -c 4 -C 14 -v -i smi list.smi -S selection
+fileconv -F 6 -c 4 -C 14 -v -i smi -S selection list.smi
 
 **Explanation:**
 
@@ -212,7 +212,7 @@ List of molecules meeting the search criteria
 
 **Sample 3:** 
 
-fileconv -o sdf -i smi single.smi -S single
+fileconv -o sdf -i smi -S single single.smi
 
 **Explanation:**
  
@@ -307,7 +307,7 @@ Use -X <Symbol> to successfully skip structures with unconventional symbols, e.g
     
 **Sample 3:**
 
-tsubstructure -s '[ND1H2]-[C@H]1CCN2CCCCC2C1' -A D -o usmi list.smi -m match.out
+tsubstructure -s '[ND1H2]-[C@H]1CCN2CCCCC2C1' -A D -o usmi -m match.out list.smi
 
 **Explanation:**
  
