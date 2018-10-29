@@ -394,3 +394,344 @@ Compute the demerits for the molecules in pubchem_example.smi (-i smi pubchem_ex
 **Help command:**
 
 iwdemerit
+
+### 13. random_smiles
+
+**Description:** 
+
+Generate random smiles based on input smiles.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+random_smiles.sh -n 5 -a -e -A D -v pubchem_example.smi
+
+**Explanation:**
+
+Generate 5 new random smiles (-n 5) based on the smiles in pubchem_examples.smi using Daylight aromaticity(-A D). Append permutation number to name (-a) and echo initial molecule (-e) 
+
+
+**Help command:**
+
+random_smiles
+
+### 14. preferred_smiles
+
+**Description:** 
+
+Write either unique smiles (if interpretable) or non aromatic unique form.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+preferred_smiles.sh pubchem_example.smi
+
+**Explanation:**
+
+Write unique smiles for the smiles in the pubchem_example.smi
+
+
+**Help command:**
+
+preferred_smiles
+
+### 15. rotatable_bonds
+
+**Description:** 
+
+Calculate the rotatable bonds in the modules
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+rotatable_bonds.sh pubchem_example.smi
+
+**Explanation:**
+
+Calculate the rotatable bonds for molecules in the pubchem_example.smi
+
+
+**Help command:**
+
+rotatable_bonds
+
+### 16. concat_files
+
+**Description:** 
+
+Concatenates descriptor files by joining on identifiers
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+concat_files t1.1 t1.2
+
+**Explanation:**
+
+Concatenates the descriptor files t1.1 and t1.2 based on the identifier
+
+**Help command:**
+
+concat_files
+
+### 17. msort
+
+**Description:** 
+
+Sorts a molecule file by various criteria
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+msort -a pubchem_example.smi
+
+**Explanation:**
+
+Sort the molecule file pubchem_example.smi based on the number of atoms the molecule has (-a)
+
+**Help command:**
+
+msort
+
+### 18. tp_first_pass
+
+**Description:** 
+
+Runs molecules through the Lilly medchem rules, skip to next molecule upon crossing a threshold or instant kill rule 
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+tp_first_pass -C 20 -i smi -o smi -a -L bad0 -S ok0 pubchem_example.smi
+
+**Explanation:**
+
+Filter the input smile file (-i smi) pubchem_example.smi with maximum atom count 20 (-C 20). Write molecules to the smile file (-o smi) bad0.smi (-L bad0) if the molecule atom count is large than 20, otherwise write the molecules to the ok0.smi (-S ok0)
+
+**Help command:**
+
+tp_first_pass
+
+### 19. mol2qry
+
+**Description:** 
+
+Converts a molecule to a query file
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+mol2qry -M 'C1=CC=CC=C1CCCC' -S out
+
+**Explanation:**
+
+Convert the molecule 'C1=CC=CC=C1CCCC' (-M 'C1=CC=CC=C1CCCC) to the output query file out.qry (-S out)
+
+**Help command:**
+
+mol2qry
+
+### 20. molecular_scaffold
+
+**Description:** 
+
+Chemical structure fragmentation tool to recursively cuts molecules into fragments
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+molecular_scaffold -g all -t -c pubchem_example.smi
+
+**Explanation:**
+
+Recursively cuts molecules in pubchem_example.smi file into fragments with all standardistions (-g all), removing cis-trans bonds from input (-t) and all chirality from input molecules (-c)
+
+**Help command:**
+
+molecular_scaffold
+
+### 21. molecule_subset
+
+**Description:** 
+
+Extracts a subset of atoms from set of molecules based on a single substructure 
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+molecule_subset -s c1ccccc1 pubchem_example.smi
+
+**Explanation:**
+
+List a subset of molecules from pubchem_example.smi which contain the substructure c1ccccc1 (-s c1ccccc1)
+
+**Help command:**
+
+molecule_subset
+
+### 22. rgroup
+
+**Description:** 
+
+Identifies substituents from substructure matched molecule 
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+rgroup -s c1ccccc1 pubchem_example.smi
+
+**Explanation:**
+
+Identifies substituents for the molecules matching substructure c1ccccc1 (-s c1ccccc1) 
+
+**Help command:**
+
+rgroup
+
+### 23. ring_extraction
+
+**Description:** 
+
+Extracts rings from molecules 
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+ring_extraction  pubchem_example.smi
+
+**Explanation:**
+
+Extracts rings from molecules in the pubchem_example.smi 
+
+**Help command:**
+
+ring_extraction
+
+### 24. ring_trimming
+
+**Description:** 
+
+Exhaustively trim rings from ring systems, preserving aromaticiy 
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+ring_trimming -u -c -w parent -w rings -w scaffold -m 1 -J 2 -j 1 pubchem_example.smi
+
+**Explanation:**
+
+Exhaustively trim rings from pubchem_example.smi, using only unique structures from each input molecule (-u), removing all chiral centres (-c), writing parent (-w parent), writing isoloated ring systems (-w ring), writing scaffold (-w scaffold), maximum number of rings to remove from a ring system is 1 (-m 1), 2 isotope for where the ring joins are broken (-J 2), 1 isotope for where scaffold joined the reset of the molecule.  
+
+**Help command:**
+
+ring_trimming
+
+### 25. sp3_filter
+
+**Description:** 
+
+Filter molecules according to sp3 content 
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+sp3_filter -c 2 -x 2 -U out pubchem_example.smi
+
+**Explanation:**
+
+Filter molecules in the pubchem_examples.smi with minimum number of 2 Carbon sp3 atoms (-c 2) and minimum number of 2 non-Carbon sp3 atoms (-x 2). The rejected molecules are written into out.smi file (-U out)  
+
+**Help command:**
+
+sp3_filter
+
+### 26. tautomer_generation
+
+**Description:** 
+
+Enumerate tautomeric forms for molecules
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+tautomer_generation pubchem_example.smi
+
+**Explanation:**
+
+Enumerate tautomeric forms for molecules in the pubchem_example.smi  
+
+**Help command:**
+
+tautomer_generation
+
+### 27. smiles_mutation
+
+**Description:** 
+
+Generate new smiles from a set of input molecules by random strong operations
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+smiles_mutation -N 50000 -n 20 -p 5 -c 15 -C 40 pubchem_example_short.smi
+
+**Explanation:**
+
+Generate new smiles from the molecules in the pubchem_example_short.smi, running 50000 iterations (-N 50000), completing refresh from initial smiles every 20 iterations(-n 20), generating 5 random repliciates of each starting molecule (-p 5), minimum number of atom in generated molecules is 15 (-c 15), and maximum number of atom in generated moelcules is 40 (-C 40)  
+
+**Help command:**
+
+smile_mutation
+
+### 28. rxn_substructure_search
+**Description:** 
+
+Search substructure over reactions
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+rxn_substructure_search -b . -q 'C(F)(F)F>>' -m found sample_reactions.rsmi
+
+**Explanation:**
+
+Search the substructure 'C(F)(F)F>>' (-q 'C(F)(F)F>>' in smaple_reactions.rsmi file, allowing to match anywhere in reagents/agents/products (-b), saving the matched result to found.rxnsmi file (-m found)
+ 
+**Help command:**
+
+rxn_substructure_search
+
+### 29. activity_consistency
+**Description:** 
+
+Group identical molecules (including isomers) with varying activity values
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+activity_consistency -a -l -e 2 -X pubchem_in.act pubchem.smi
+
+**Explanation:**
+
+Group identical molecules in pubchem.smi using experimental data in pubchem_in.act (-X pubchem_in.act), using the activity  data from the column 2 of pubchem_in.act file (-e 2),  reducing to graph form (-a), reducing to largest fragment (-l),  
+ 
+**Help command:**
+
+activity_consistency
