@@ -707,7 +707,7 @@ Search substructure over reactions
 
 **Sample 1:** 
 
-rxn_substructure_search -b . -q 'C(F)(F)F>>' -m found sample_reactions.rsmi
+rxn_substructure_search -q 'C(F)(F)F>>' -m found sample_reactions.rsmi
 
 **Explanation:**
 
