@@ -1,3 +1,4 @@
+
 # Instruction for LillyMol
 
 ## Glossary
@@ -20,6 +21,8 @@
 **Canonical SMILES:** A special, unique SMILES representation for a specific chemical structure. 
 
 **Structure clean-up:** Common chemoinformatics process that ‘cleans’ a structure representation from salts, fragments, etc and checks the structure representation for simple errors e.g. syntax, valence, etc. 
+
+**GFP (or gfp):** Generalized FingerPrint format commonly used by LillyMol tools. A TDT-like format (inspired by TDT - Thor Data Tree format introduced by Daylight Chemical Information Systems; see http://www.daylight.com/meetings/summerschool01/course/basics/tdt.html)
 
 **Reaction SMILES:** a simple ascii string-based method for representing chemical reactions using SMILES strings.
 
@@ -735,3 +738,364 @@ Group identical molecules in pubchem.smi using experimental data in pubchem_in.a
 **Help command:**
 
 activity_consistency
+
+### 30. descriptor_file_to_01_fingerprints
+**Description:** 
+
+Converts an integer descriptor file to fingerprints, either of type fixed 0/1 or non colliding counted
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+descriptor_file_to_01_fingerprints -F NCFP -S pubchem.smi cleaned_descriptor.txt
+
+**Explanation:**
+
+Create the fingerprints for the smiles in the pubchem.smi (-S pubchem.smi), using descriptors in the cleaned_descriptor.txt and tag string NCFP (-F NCFP) 
+ 
+**Help command:**
+
+descriptor_file_to_01_fingerprints
+
+### 31. descriptors_to_fingerprint
+**Description:** 
+
+Converts a descriptors to a sparse fingerprint
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+descriptors_to_fingerprint -S pubchem.smi -D w_natoms:10,40,1 -D w_nelem:1,8,1 pubchem.w
+
+**Explanation:**
+
+Compute fingerprint for the smiles in the pubchem.smi (-S pubchem.smi), using descriptor corresponding to number of heavy atoms w_natoms (-D w_natoms:10,40,1) and descriptor corresponding to number of elements w_nelem (-D w_nelem:1,8,1) in the pubchem.w file tabular descriptor file. The minimum value for the w_natoms descriptor is -1, the maximum value is 40, and the incremental unit between the minimum and maximum is 1. The minimum value for the w_nelem descriptor is 1, the maximum value is 8, and the incremental unit between the minimum and maximum is 1.
+ 
+**Help command:**
+
+descriptors_to_fingerprints
+
+### 32. gfp_distance_matrix
+**Description:** 
+
+Computes the distance matrix for a pool of gfp fingerprints; generates a human-readable ascii matrix
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_distance_matrix pubchem.gfp 
+
+**Explanation:**
+
+Compute the distance matrix for the gfp fingerprint pubchem.gfp
+ 
+**Help command:**
+
+gfp_distance_matrix
+
+### 33. gfp_leader_v2
+**Description:** 
+
+Performs clustering with leader (sphere exclusion) algorithm on gfp descriptors
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_leader_v2 -t 0.3 pubchem.gfp  
+
+**Explanation:**
+
+Compute clustering with leader algorithm on pubchem.gfp with distance threshold 0.3 (-t 0.3)
+ 
+**Help command:**
+
+gfp_leader_v2
+
+### 34. gfp_nearneighbours
+**Description:** 
+
+Finds near neighbours in a set of fingerprints
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_nearneighbours -p pubchem.gfp -n 2 -T 0.5 pubchem_10.gfp
+
+**Explanation:**
+
+Find near neighbours for the fingerprints in pubchem_10.gfp; compare against fingerprints in haystack fingerprint set  pubchem.gfp (-p pubchem.gfp), search for 2 neighbours for each descriptor (-n 2) and discard distance greater than 0.5 (-T 0.5)
+ 
+**Help command:**
+
+gfp_nearneighbours
+
+### 35. gfp_single_linkage
+**Description:** 
+
+Finds the single linkage in the gfp fingerpint set
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_single_linkage -t 0.25 pubchem.gfp
+
+**Explanation:**
+
+Compute clustering with single linkage algorithm on pubchem.gfp with distance 0.25 (-t 0.25) as the threshold value for grouping
+ 
+**Help command:**
+
+gfp_single_linkage
+
+### 36. gfp_sparse_to_fixed
+**Description:** 
+
+Converts non-colliding fingerprints to fixed counted, or binary forms
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_sparse_to_fixed -F NCSELW pubchem.gfp 
+
+**Explanation:**
+
+Convert non-colliding fingerprints NCSELW (-F NCSELW) in pubchem.gfp to binary form
+ 
+**Help command:**
+
+gfp_sparse_to_fixed
+
+### 37. gfp_distance_filter
+**Description:** 
+
+Filters molecules according to how close they are to members of a comparison pool
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_distance_filter -p pubchem_10.gfp -t 0.7 -n 3 -U U1 pubchem.gfp 
+
+**Explanation:**
+
+Compare fingerprints in pubchem.gfp to pubchem_10.gfp. The minimum required distance between molecules is 0.7 (-t 0.7). Any molecules in pubchem.gfp will be rejected if it violates the minimum distance requirement at least 3 times (-n 3). The rejected molecule will be saved into U1 file (-U U1)   
+ 
+**Help command:**
+
+gfp_distance_filter
+
+### 38. gfp_pairwise_distances
+**Description:** 
+
+Calculates pairwise distance between molecules
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_pairwise_distances -p pubchem.gfp -T 0.5 100PairsId 
+
+**Explanation:**
+
+Calculate the pairwise distance between the molecules in pubchem.gfp (-p pubchem.gfp). The distance will not be reported if it is larger than the threshold value 0.5 (-T 0.5). The required pairs for calculation are listed in the 100PairsId file.   
+ 
+**Help command:**
+
+gfp_pairwise_distances
+
+### 39. gfp_to_descriptors 
+**Description:** 
+
+Converts fingerprints to descriptors
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_to_descriptors -f -F FPDSC pubchem.gfp
+
+**Explanation:**
+
+Convert the fixed width fingerprint (-f) pubchem.gfp into descriptor format; use fingerprint type FPDSC (-F FPDSC) in fingerprint file.    
+ 
+**Help command:**
+
+gfp_to_descriptors
+
+### 40. gfp_nearneighbours_single_file
+**Description:** 
+
+Finds near neighbours within a set of fingerprints
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_nearneighbours_single_file -p -z -T 0.2 pubchem.gfp FPDSC,w=0.2 -F NCSELW,nc,w=0.8 -V a=0.03 -V b=1.7
+
+**Explanation:**
+
+Finds near neighbours in the pubchem.gfp file. Writes all pair-wise distances in 3 columns (-p); discards any molecule without neighbours (-z) or distances greater than 0.2. Assign weight 0.2 to fingerprint type FPDSC 0.2 (-F FPDSC,w=0.2), and weight 0.8 to non-colliding fingerprint with tag NCSELW (-F NCSELW,nc,w=0.8) for distance calculation. Use Tversky asymmetric similarity with parameters a set to 0.03 (-V a=0.03) and b set to 1.7 (-V b=1.7)     
+ 
+**Help command:**
+
+gfp_nearneighbours_single_file
+
+### 41. gfp_lnearneighbours
+**Description:** 
+
+Finds near neighbours of compounds supplied in gfp fingerprint format; can handle LARGE numbers of compounds
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_lnearneighbours -F FPDSC,w=0.3 -F NCSELW,nc,w=0.7 -T 0.4 -n 2 -h -p pubchem_needles.gfp pubchem_haystack.gfp 
+
+**Explanation:**
+
+Finds 2 near neighbours (-n 2) for each fingerprint in the needle file pubchem_needles.gfp against haystack file pubchem_haystack.gfp (-p). Discards neighbours with zero distance and the same ID as the target (-h) or with a distance larger than 0.4 (-T). Fingerprint of type FPDSC weighs 0.3 (-F FPDSC,w=0.3), and non-colliding fingerprint with tag NCSELW weighs 0.7 in the distance calculation(-F NCSELW,nc,w=0.7)
+ 
+**Help command:**
+
+gfp_lnearneighbours
+
+### 42. gfp_add_descriptors
+**Description:** 
+
+Adds descriptors to the gfp file with matching ID
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_add_descriptors -D FPADD pubchem.gfp cleaned_descriptor.txt
+
+**Explanation:**
+
+Add the descriptor cleaned_descriptor.txt to the gfp file pubchem.gfp; use tag FPADD (-D FPADD)
+ 
+**Help command:**
+
+gfp_add_descriptors
+
+### 43. gfp_profile_activity_by_bits
+**Description:** 
+
+Scans a fingerprint file and computes average activity associated with each bit; an activity file needs to be provided
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_profile_activity_by_bits -E activityFile.txt pubchem.gfp
+
+**Explanation:**
+
+Compute the average activity from file activityFile.txt (-E activityFile.txt) for fingerprints in the pubchem.gfp. 
+ 
+**Help command:**
+
+gfp_profile_activity_by_bits
+
+### 44. gfp_spread_v2
+**Description:** 
+
+Calculates the spread distance of fingerprints against target fingerprint set. Sort output by spread distance.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_spread_v2 -A pubchem_10.gfp pubchem.gfp
+
+**Explanation:**
+
+Compute the spread distance of fingerprints in pubchem.gfp. Bias away from fingerprints in pubchem_10.gfp (-A pubchem_10.gfp)
+ 
+**Help command:**
+
+gfp_spread_v2
+
+### 45. gfp_spread_buckets_v2
+**Description:** 
+
+Calculates the spread distance of fingerprints against target fingerprint set while considering a bucketized variable like activity/property
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_spread_buckets_v2 -B NATOMS pubchem_with_natom.gfp
+
+**Explanation:**
+
+Compute the spread distance of the fingerprints in pubchem_with_natom.gfp  while considering the variable NATOMS (-B NATOMS) also included in the fingerprint file.
+ 
+**Help command:**
+
+gfp_spread_buckets_v2
+
+### 46. nplotnn
+**Description:** 
+
+Processes the output of several gfp nearneighbour-based tools into human readable form including SMILES format
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+nplotnn -L def leader_result_raw.txt
+
+**Explanation:**
+
+Reformat the output of leader clustering to tabular (-L tbl)
+
+**Help command:**
+
+nplotnn
+
+### 47. tdt_sort
+**Description:** 
+
+Sorts fields of a TDT file or stream according to specific tag, properties, or the degree of each node
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+tdt_sort -T FPADD,col=4 -r unsorted.gfp
+
+**Explanation:**
+
+Sort the file unsorted.gfp in reverse order (-r) based on the 4th column of FPADD field (-T FPADD,col=4)
+
+**Help command:**
+
+tdt_sort
+
+### 48. tdt_join
+**Description:** 
+
+Joins two TDT streams, possible with different identifiers
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+tdt_join.sh -d part1.gfp part2.gfp
+
+**Explanation:**
+
+Join fingerprint file part1.gfp with fingerprint file part2.gfp and eliminate duplicate tags from second file (-d)
+
+**Help command:**
+
+tdt_join
