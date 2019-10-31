@@ -1,41 +1,3 @@
-
-# Instruction for LillyMol
-
-## Glossary
-**SMILES:** a simple ascii string-based method for representing molecules and reactions (see http://www.daylight.com/dayhtml/doc/theory/theory.smiles.html). Note that a single molecule can be represented by multiple SMILES strings.
-
-**SMARTS:** a simple ascii string-based method for representing molecular substructures; an extension of SMILES (see http://www.daylight.com/dayhtml/doc/theory/theory.smarts.html) 
-
-**SMILES file:** A text file containing SMILES strings; each SMILES is the first element of each line/row. Traditionally, the second row is the identifier (ID) of the molecule. Additional columns may exist. Columns are separated by space or tab with the former being the standard for LillyMol. Typical file extension: ‘.smi’
-
-**SMARTS file:** A text file containing SMARTS strings; each SMARTS is the first element of each line/row. Traditionally, the second row is the identifier (ID) of the substructure. Additional columns may exist. Columns are separated by space or tab with the former being the standard for LillyMol. Typical file extension: ‘.smt’
-
-**SDF or SD file:** A simple, ascii connection table-based method for representing molecules and substructures (see https://en.wikipedia.org/wiki/Chemical_table_file).  Typical file extension: ‘.sdf’
-
-**RDF or RD file:** A simple, ascii connection table-based method for representing chemical reactions (see http://c4.cabrillo.edu/404/ctfile.pdf).  Typical file extension: ‘.rdf’
-
-**Chemical substructure:** A contiguous chemical fragment; may not be a valid molecule.
-
-**Substructure search:** The process of searching for the presence of a chemical substructure in molecules.
-
-**Canonical SMILES:** A special, unique SMILES representation for a specific chemical structure. 
-
-**Structure clean-up:** Common chemoinformatics process that ‘cleans’ a structure representation from salts, fragments, etc and checks the structure representation for simple errors e.g. syntax, valence, etc. 
-
-**GFP (or gfp):** Generalized FingerPrint format commonly used by LillyMol tools. A TDT-like format (inspired by TDT - Thor Data Tree format introduced by Daylight Chemical Information Systems; see http://www.daylight.com/meetings/summerschool01/course/basics/tdt.html)
-
-**Reaction SMILES:** a simple ascii string-based method for representing chemical reactions using SMILES strings.
-
-**Reaction SMILES file:** A text file containing reaction SMILES strings; each reaction SMILES is the first element of each line/row. Traditionally, the second row is the identifier (ID) of the reaction. Additional columns may exist. Columns are separated by space or tab with the former being the standard for LillyMol. Typical file extension: ‘.rsmi’
-
-**Reaction signature:** The unique SMILES-like string representing the extended reaction core of a chemical reaction.
-
-## References/Resources
-https://en.wikipedia.org/wiki/Chemical_file_format
-
-http://c4.cabrillo.edu/404/ctfile.pdf  
-
-## Tool Documentation
 ### 1. common_names
 
 **Description:** 
@@ -163,11 +125,11 @@ Extract columns from a text file
 **Author/Owner:** C3/Eli Lilly and Co 
 
 **Sample 1:** 
-iwcut -f 5,3 input.txt
+iwcut -f 5,3 descriptor.txt
 
 **Explanation:**
 
-Extract column 5 and column 3 from input.txt file. The extracted columns data will be displayed in the shell window
+Extract column 5 and column 3 from descriptor.txt file. The extracted columns data will be displayed in the shell window
 
 **Shell output:**
 
@@ -733,7 +695,7 @@ activity_consistency -a -l -e 2 -X pubchem_in.act pubchem.smi
 
 **Explanation:**
 
-Group identical molecules in pubchem.smi using experimental data in pubchem_in.act (-X pubchem_in.act), using the activity  data from the column 2 of pubchem_in.act file (-e 2),  reducing to graph form (-a), reducing to largest fragment (-l),  
+Group identical molecules in pubchem.smi using experimental data in pubchem_in.act (-X pubchem_in.act), using the activity  data from the column 2 of pubchem_in.act file (-e 2),  reducing to graph form (-a), reducing to largest fragment (-l)  
  
 **Help command:**
 
@@ -1099,3 +1061,786 @@ Join fingerprint file part1.gfp with fingerprint file part2.gfp and eliminate du
 **Help command:**
 
 tdt_join
+
+### 49. dbf
+**Description:** 
+
+Computes topological and/or 3D distances between features
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+dbf input.sdf
+
+**Explanation:**
+
+Compute the distances between the features in the input.sdf file
+
+**Help command:**
+
+dbf
+
+### 50. dicer
+**Description:** 
+
+Structure fragmentation tool which can optionally use a query fle
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+dicer -k 2 -C auto -s 'ClC' -s 'BrC' -s 'FC' -B bscb -m 0 -M 15 -X 5000 -i smi -A I -A D input.smi
+
+**Explanation:**
+
+Break a maximum of 2 bonds at a time (-k 2), write smiles and complementary smiles with auto label on break points (-C auto), define SMARTS for cut points (-s '...'), allow C-C single bonds to break (-B bscb), keep fragments between 0 (-m 0) and 15 (-M 15) atoms, produce no more than 5000 fragments per molecule (-X 5000); input is provided in smiles format (-i smi); enable input of aromatic structures (-A I) with Daylight aromaticity definitions (-A D).
+
+**Help command:**
+
+dicer
+
+### 51. hydrophobic_sections
+
+**Description:** 
+
+Hydrophobic section descriptors
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+hydrophobic_sections input.smi
+
+**Explanation:**
+
+Compute the hydrophobic section descriptors for the smiles in the input.smi file
+
+**Help command:**
+
+hydrophobic_sections
+
+
+### 52. iwdescr
+
+calculate 200+ descriptors for structures in an input SMILES file
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:**
+
+iwdescr input.smi
+
+**Explanation:**
+
+Generate a large set of descriptors for compounds in input.smi file. Results written to stdout.
+
+**Help command:**
+
+iwdescr
+
+
+### 53. iwecfp
+
+Extended Connectivity fingerprints for structures in an input SMILES files
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+iwecfp -r 2 -R 6 input.smi
+
+**Explanation:**
+
+Compute EC fingerprint with a shell width 2-6 (-r 2; -R 6); Results written to stdout.
+
+**Help command:**
+
+iwecfp
+
+### 54. iwfp
+
+Compute hashed path-based fingerprints for structures in an input SMILES file
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+iwfp test.smi
+
+**Explanation:**
+
+Produces hashed path-based fingerprints of compounds for the smiles in the test.smi file. Results written to stdout.
+
+**Help command:**
+
+iwfp
+
+### 55. jwsadb
+
+Calculate charge surface area related descriptors for structures in input SMILES file.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+jwsadb input.smi
+
+**Explanation:**
+
+Calculate charge surface area related descriptors for the smiles in the input.smi file. Results written to stdout.
+
+**Help command:**
+
+jwsadb
+
+### 56. maccskeys
+
+Generate MACCS keys for structures in an input SMILES file.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+maccskeys -A D input.smi
+
+**Explanation:**
+
+Generate MACCS keys for the smiles in the input.smi file; use Daylight aromaticity definitions (-A D). Results written to stdout.
+
+**Help command:**
+
+maccskeys
+
+### 57. make_these_molecules
+
+Enumerate structures from a reaction template, labels and starting materials.  Uses a rxn file, a reagents ID file and two reagent SMILES files.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:**
+
+make_these_molecules -E autocreate -A D -z i -z f -l -R amideFormation.rxn -M products.lbl -S out.smi amines.smi acids.smi  
+
+**Explanation:**
+
+Generate a compound for each reagent pair in each row of file products.lbl (-M products.lbl), using reaction file amideFormation.rxn (-R amideFormation.rxn) and reagent structures in the provided smiles files amines.smi and acids.smi (order is important); use Daylight aromaticity definitions (-A D); take first of any multiple matches in sidechains(-z f), ignore no match errors in sidechains(-z i), reduce to largest fragment (-l). Results are written to file out.smi (-S).
+
+**Sample 2:**
+
+make_these_molecules -E autocreate -A D -z i -z f -l -R amideFormation.rxn -R amideFormation.rxn -M products.lbl amines.smi scaffold_bb.smi acids.smi
+
+**Explanation:**
+
+Generate a compound from three reagent components in each row of file products.lbl (-M products.lbl); using reaction file amideFormation.rxn (-R amideFormation.rxn) for reactions both between the first and second component and between the second and third component; and reagent structures in the provided smiles files amines.smi, scaffold_bb.smi and acids.smi (order is important). Use Daylight aromaticity definitions (-A D). Take first of any multiple matches in sidechains(-z f), ignore no match errors in sidechains(-z i) and reduce to largest fragment (-l)
+
+**Help command:**
+
+make_these_molecules
+
+### 58. molecular_abstraction
+
+Performs molecular transformations associated with various molecular abstractions
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+molecular_abstraction -c -a 'allbonds(single).allatoms(N WRITE)' input.smi
+
+**Explanation:**
+
+Remove all chirality from input molecules (-c); change all bonds to single bonds and all heavy atoms to N (-a). Results written to stdout.
+
+**Help command:**
+
+molecular_abstraction
+
+### 59. molecular_transformations
+
+Perform molecular transformations on input molecules using reactions supplied
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+molecular_transformations -A I -A D -d -z d -m each -R transformationRule.rxn input.smi
+
+**Explanation:**
+Perform the transformations on structures in input.smi file using the reaction in transformationRule.rxn (-R transformationRule.rxn). Enable input of aromatic structures (-A I) with Daylight aromaticity definitions (-A D); Suppress duplicate molecules (-d) and discard molecules not reacting (-z d); Enumerate each scaffold hit separately together with the combined set(-m each).
+
+**Help command:**
+
+molecular_transformations
+
+### 60. molecules_from_reagents
+
+Synthesize molecules from isotopically labelled reactant sets; returns those identical to seeds in a given file
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:**
+
+molecules_from_reagents.sh -M NN -R bb1_iso.smi -R bb2_iso.smi seed_structures.smi
+
+**Explanation:**
+
+Identify structures from file seed_structures.smi that can be synthesized by isotopically labeled reactants bb1_iso.smi and bb2_iso.smi (-R); Write intermediate bb1 and bb2 that could yield seed structures in files with stem NN (-M). Results written to stdout.
+
+**Help command:**
+
+molecules_from_reagents
+
+### 61. random_molecular_permutations
+
+Chemistry aware molecular perturbation tool
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+random_molecular_permutations -x 10 -p 100 -c 10 -c 40 -R 8 -Y 6 -U all -s 1234567 input.smi
+
+**Explanation:**
+
+Perform 100 molecule permutation (-p 100) on molecules with atom count between 10 (-c 10) and 40 (-C 40). Start with 10 copies of molecule (-x 10); Never form a ring with 8 atoms or larger(-R 8) and the maximum number of rings allowed in each molecule is 6 (-Y 6); Globally checking for duplicate molecules (-U all); Use 1234567 as the seed for the random number generator (-s 1234567).
+
+**Help command:**
+
+random_molecular_permutations
+
+### 62. remove_and_label
+
+Converts an MDL query file with specified RGroups to a LillyMol query file and/or a Smarts-like file format 
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+remove_and_label -R nonorganic=0 -p -e 1 -i ignore_bad_m -E anylength -E autocreate -Q outQ1.qry -J outQ2.smt input.mdl
+
+**Explanation:**
+
+Converts the input MDL query file input.mdl to LillyMol query file outQ1.qry (-Q) and smarts-like outQ2.smt (-J); remove non organic elements (-R nonorganic=0); preserve ring membership of attachment points (-p); allow one extra connection at each substitution point (-e 1). Bad molecules are ignored (-i ignore_bad_m). Elements can be any length (-E anylength); automatically creater new element when it is encountered (-E autocreate).
+**Help command:**
+
+remove_and_label
+
+### 63. remove_matched_atoms
+
+Strips fragments/matched atoms from molecules in input SMILES file; Can be used in place of a simple de-protection reaction.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+remove_matched_atoms -s 'CC1CCCNC1' -S stripped_matches input.smi
+
+**Explanation:**
+
+Remove matched atoms 'CC1CCCNC1' (-s) from the structures in input.smi file. Write results in file stripped_matches.smi (-S).
+
+**Help command:**
+
+remove_matched_atoms
+
+### 64. ring_fingerprint
+
+Compute fingerprints of structures in input SMILES file based on ring properties - primarily aromatic rings.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+ring_fingerprint input.smi
+
+**Explanation:**
+
+Compute the fingerprints for the smiles in input.smi file
+
+**Help command:**
+
+ring_fingerprint
+
+### 65. ring_replacement
+
+Replaces rings in input structures with rings from a pre-computed ring database. Companion program to ring_extraction. 
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+ring_replacement -g all -A D -u -P PUBCHEM.5a.smi test.smi
+
+**Explanation:**
+Replace the 5a ring of structures in test.smi using the labelled rings in PUBCHEM.5a.smi (-P PUBCHEM.5a.smi, created by tool ring_extraction). Use all possible standardizations (-g all) and Daylight aromaticity definitions (-A D). Process unique structures only (-u).
+
+**Help command:**
+
+### 66. ring_substitution
+
+Computes ring substitution fingerprints
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+ring_substitution input.smi
+
+**Explanation:**
+
+Compute the ring substitution fingerprints for input.smi. Results written to stdout.
+
+**Help command:**
+
+ring_substitution
+
+### 67. rule_of_five
+
+Computes Pfizer/Lipinski rule-of-five violations on molecules in input file. Returns molecule id and the values of the properties calculated.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:**
+
+rule_of_five input.smi
+
+**Explanation:**
+
+Computes rule-of-five properties and violations on the molecules in the input file input.smi. Results written to stdout.
+
+**Help command:**
+
+rule_of_five
+
+### 68. rxn_fingerprint
+
+Produces fingerprints around the atoms that change in a reaction
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:**
+
+rxn_fingerprint -i -M ebch -M cbc -M noiso -M naqm -I 1 -a -d -h -r 1 -J NCR -E autocreate -m first input.rsmi
+
+**Explanation:**
+
+Produce fingerprint for the reaction smiles file input.rsmi (-i). Generate extra bits for the changing atoms(-M ebch); changes in bonding will be included with the changing atom count(-M cbc); discard reactions containing isotopic atoms (-M noiso); suppress 'no atoms in query' message (-M naqm). Mark changing atoms with 1 (-I 1); append changing atoms count to name (-a); expand shell to include doubly bonded atoms (-d). An atom is considered changing if any new bond appears (-h). Use 1 as radius from changing atoms to fingerprint (-r 1); use NCR as tag for each radius (-J NCR); Automatically create new elements when encountered (-E autocreate); if multiple reagents are present process the first one (-m first). 
+
+**Help command:**
+
+rxn_fingerprint
+
+### 69. substitutions
+
+Computes degree of substitution around a substructure match
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+substitutions -s 'CC1CCCNC1' -S table.smi input.smi
+
+**Explanation:**
+
+Compute the degree of substitution for smiles in input.smi around the substructure 'CC1CCCNC1' (-s 'CC1CCCNC1'); results written in file table.smi (-S)
+
+**Help command:**
+
+substitutions
+
+### 70. temperature
+
+Computes 'temperature' descriptors
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+temperature -a input.smi
+
+**Explanation:**
+Computes 'temperature' descriptors for compounds in in file input.smi; output in descriptor file format (-a). Results written to stdout.
+
+**Help command:**
+
+temperature
+
+### 71. tnass
+
+Perform 2D substructures searches using supplied queries against structure files
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:**
+
+tnass -q F:unique_queries_tnass -x 255 -a -A D -i smi test.smi
+
+**Explanation:**
+Profile molecules in smiles file test.smi using queries indicated in query file unique_queries_tnass (-q F:); input is in smiles format (-i smi); use daylight aromaticity definition (-A D); output hits in array format (-a); limit to 255 hit occurrences (-x) 
+
+**Help command:**
+
+tnass
+
+### 72. average
+**Description:** 
+
+Compute the average of selected columns in a file.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+average -c 3 -y space -j descriptor.txt
+
+**Explanation:**
+
+Compute the average of the data in column 3 (-c 3) in the descriptor.txt file (-j); use space as delimiter (-y space) 
+
+**Help command:**
+
+average
+
+### 73. dfilefilter
+**Description:** 
+
+Use logical expressions to filter a descriptor file.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+dfilefilter -e 'logp<4&&logd074<2' -B reject.txt descriptor.txt
+
+**Explanation:**
+
+Filter rows in the descriptor file descriptor.txt for records with value less than 4 in column logp and value less than 2 in column logd074 (-e 'logp<4&&logd074<2'). The rejected rows will be saved in the reject.txt file(-B reject.txt) 
+
+**Help command:**
+
+dfilefilter
+
+### 74. distribution
+**Description:** 
+
+Calculate distribution of selected columns of the input data set.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+distribution -H logd074 -s 1 -d mrv_logd074 descriptor.txt
+
+**Explanation:**
+
+Calculate the distribution for the column mrv_logd074 (-d mrv_logd074) in the descriptor.txt file. The header for the generated distribution column is logd074 (-H logd074); skip the first row of the input file (-s 1)
+
+**Help command:**
+
+distribution
+
+### 75. fetch_sdf_quick
+**Description:** 
+
+Fetch records from one file based on the identifiers in another file.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+fetch_sdf_quick -c 2 in.smi in.sdf
+
+**Explanation:**
+
+Fetch the sdf records from in.sdf for the records in file in.smi using identifier in the second column (-c 2)
+
+**Help command:**
+
+fetch_sdf_quick
+
+### 76. iwsplit
+**Description:** 
+
+Splits a file into chunks based on regular expressions.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+iwsplit -n 10 -stem split pubchem_example.smi
+
+**Explanation:**
+
+Split the pubchem_example.smi into small files containing 10 row each (-n 10) using split as the stem for generated files(-stem split)
+
+**Help command:**
+
+iwsplit
+
+### 77. normalise
+**Description:** 
+
+Normalize the columns in a file.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+normalise -i 1 -j descriptor.txt
+
+**Explanation:**
+
+Normalize the column in descriptor file (-j) descriptor.txt; ignore the first column (-i 1)  
+
+**Help command:**
+
+normalise
+
+### 78. notenoughvariance
+**Description:** 
+
+Filter out the data column without enough variance.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+notenoughvariance -j -n 1000 -V keep=8 Pubchem1000.dat
+
+**Explanation:**
+
+Filter out columns of the descriptor type file (-j) Pubchem1000.dat file. Store 1000 different values for calculation (-n 1000); keep 8 most desirable columns bsaed on most variance (-V keep=8)
+
+**Help command:**
+
+notenoughvariance
+
+### 79. random_records
+**Description:** 
+
+Randomly select records from the provided file; accommodates single-line (default) and multi-line records.
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+random_records -n 25 pubchem_example.smi
+
+**Explanation:**
+
+Randomly select 25 records (-n 25) from the pubchem_example.smi file. Results written to stdout.
+
+**Help command:**
+
+random_records
+
+### 80. rearrange_columns
+**Description:** 
+
+Rearrange the columns in one descriptor file to look like another descriptor file
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+rearrange_columns t11.i1 t11.i2
+
+**Explanation:**
+
+Rearrange and merge the columns from t11.i2 with t11.i1
+
+**Help command:**
+
+rearrange_columns
+
+### 81. tcount
+**Description:** 
+
+Count number of lines, columns in a file
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+tcount -n 9 -d tab descriptor.txt
+
+**Explanation:**
+
+Counts the columns of the first 10 lines of file descriptor.txt(-n 9); reports number of columns per line; uses tab (-d tab) as the delimiter. Results written to stdout.
+
+**Help command:**
+
+tcount
+
+### 82. whatsmissing
+**Description:** 
+
+Identifies missing descriptors from a descriptor file
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+whatsmissing -r -n 0 descriptor.txt 
+
+**Explanation:**
+
+Identify the missing descriptors from the descriptor.txt file, enforcing column count check (-r) and displaying the records without missing any column (-n 0). Results written to stdout.
+
+**Help command:**
+
+whatsmissing
+
+### 83. gfp_distance_matrix_iwdm
+**Description:** 
+
+Computes the distance matrix for a pool of gfp fingerprints; generates a binary file
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_distance_matrix_iwdm -S output pubchem_100.gfp
+
+**Explanation:**
+
+Generate the distance matrix for the pubchem_100.gfp file and save data to output file (-S output)
+
+**Help command:**
+
+gfp_distance_matrix_iwdm
+
+### 84. gfp_leader_standard 
+**Description:** 
+
+Leader clustering implementation requiring MPR IW MK MK2 tdt-like/gfp fingerprints
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_leader_standard -t 0.35 pubchem_example.gfp
+
+**Explanation:**
+
+Perform leader clustering on the input fingerprint file pubchem_example.gfp using maximum radius distance 0.35 (-t). Results written to stdout.
+
+**Help command:**
+
+gfp_leader_standard
+
+### 85. gfp_lnearneighbours_standard
+**Description:** 
+
+Find near neighbours of a set of needle compounds in a set of haystack compounds
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_lnearneighbours_standard -p pubchem_seeds.gfp -T 0.5 pubchem_example.gfp
+
+**Explanation:**
+
+Find near neighbours of the needle compounds in pubchem_seeds.gfp file (-p pubchem_seeds.gfp) in haystack pubchem_example.gfp with maximum distance 0.5 (-T 0.5); compounds represented in tdt-like, gfp format. Results written to stdout.
+
+**Help command:**
+
+gfp_lnearneighbours_standard 
+
+### 86. gfp_spread_standard 
+
+**Description:** 
+
+Perform quick maximum diversity subset selection using spread method
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_spread_standard -n 10 pubchem_example.gfp
+
+**Explanation:**
+
+Pick subset of the 10 (-n 10) most diverse compounds from fingerprint file pubchem_example.gfp. Results written to stdout.
+
+**Help command:**
+
+gfp_spread_standard 
+
+### 87. gfp_to_descriptors_multiple
+**Description:** 
+
+Converts multi component tdt-like fingerprints to descriptors
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_to_descriptors_multiple -x 0.5 -F FPMK pubchem_example.gfp
+
+**Explanation:**
+
+Convert the fingerprint with tag FPMK (-F FPMK) to descriptors; discard bits that hit less than 50% of the time (-x 0.5). Results written to stdout.
+
+**Help command:**
+
+gfp_to_descriptors_multiple 
+
+### 88. iwstats
+**Description:** 
+
+Computes B-squared and other statistics for input file
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+iwstats -j -e 2 -p 3 descriptor.txt 
+
+**Explanation:**
+
+Compute B-squared and other statistics for predicted data in column 3 (-p 3) of the input file using column 2 data (-e 2) as the experimental values. Treat input file as a descriptor file (-j) 
+
+**Help command:**
+
+iwstats
+
+### 89. nn_leader_and_jp
+**Description:** 
+
+Performs Leader, Taylor-Butina, or Jarvis-Patrick clustering starting from a tdt-formatted near-neighbour list
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+nn_leader_and_jp -h -T -t 0.3 descriptor.txt
+
+**Explanation:**
+
+Perform Taylor Butina clustering (-T) for the near-neighbor list file descriptor.txt, suppressing self neighbors(-h) and using 0.3 as the distance threshold (-t 0.3). Results written to stdout.
+
+**Help command:**
+
+nn_leader_and_jp
+
+### 90. gfp_naive_bayesian
+**Description:** 
+
+Naive Bayes predictive model training and prediction
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+gfp_naive_bayesian -t 50 -f train -c 2 -F FPIW -C 2/50 -A train.act train.gfp
+
+**Explanation:**
+
+Build a Naive Bayes model on compounds using the FPIW tag (-F FPIW) of the fingerprints file train.gfp and activity data in the second column (-c 2) of activity file train.act (-f train -A train.act). The cutoff value for active and inactive molecules is 50 (-t 50). Run 2 cross validations and using 50% of record as training (-C 2/50). Results written to stdout.
+
+**Help command:**
+
+gfp_naive_bayesian
+
