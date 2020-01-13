@@ -1190,6 +1190,14 @@ jwsadb input.smi
 
 Calculate charge surface area related descriptors for the smiles in the input.smi file. Results written to stdout.
 
+**Sample 2:** 
+
+jwsadb -b -F contrib/data/AtomicPhysChemParameter/wildman_crippen.dat test.sdf
+
+**Explanation:**
+
+Calculate CoMMA related descriptors for the smiles in the test.sdf file using the ghose-crippen parameters in wildman_crippen.dat(-F contrib/data/AtomicPhysChemParameter/wildman_crippen.dat). Results written to stdout.
+
 **Help command:**
 
 jwsadb
