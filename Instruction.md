@@ -1852,3 +1852,98 @@ Build a Naive Bayes model on compounds using the FPIW tag (-F FPIW) of the finge
 
 gfp_naive_bayesian
 
+Release 5
+### 91. abraham
+**Description:** 
+
+Compute Abraham descriptors
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+abraham -l -F $LILLYMOL_HOME/contrib/data/queries/abraham/Abraham -P $LILLYMOL_HOME/contrib/data/queries/abraham/Alpha2H -g all pubchem_example.smi
+
+**Explanation:**
+
+Compute the Abraham descriptors for SMILES in pubchem_example.smi file using control file Abraham (-F  $LILLYMOL_HOME/contrib/data/queries/abraham/Abraham) and alpha2H queries Alpha2H (-P $LILLYMOL_HOME/contrib/data/queries/abraham/Alpha2H). Reduce to largest fragment (-l) and using all chemical standardization. 
+
+**Help command:**
+
+abraham
+
+### 92. distance_matrix_spread
+**Description:** 
+
+Spread implementation, distances from a distance matrix file
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+distance_matrix_spread -n 20 in_matrix.dat
+
+**Explanation:**
+
+Calculate distance spread for 20 items (-n) in the in_matrix.dat file. 
+
+**Help command:**
+
+distance_matrix_spread
+
+### 93. distance_matrix_from_distances
+**Description:** 
+
+Produce a distance matrix file using distance data from file
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+distance_matrix_from_distances -t sqh -S output.dat input.txt
+
+**Explanation:**
+
+Generate distance matrix file output.dat (-S output.dat) in the format of square data with a header record (-t sqh) using distance data from input.txt
+
+**Help command:**
+
+distance_matrix_from_distances
+
+### 94. iwecfp_intermolecular
+**Description:** 
+
+Compute protein-ligand interaction fingerprints. Three main types of fingerprints have been implemented: ecfp, path and atom pairs. For ecfp fingerprints, bits represents a circular substructure from the ligand and a circular substructure from the protein (both central atoms from the ligand and the protein must be within a given distance threshold). It is possible to change the radius shell (on both ligand and protein), the distance cut-off between ligand and protein atoms, limit the number of atoms in the protein substructure, to atom types, the atom relationship (atom pairs and atom paths)...
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+iwecfp_intermolecular -J NCECB3 -T 3 -R 3 -k in/protein.sdf in/ligand.sdf
+
+**Explanation:**
+
+Compute the extended connectivity fingerprints for protein in protein.sdf and ligand.sdf file. Use the NCECB3 as the tag for the generated fingerprint(-J NCECB3). Make the intermolecular connections when the distance is less than 3 (-T 3) and maximum shell radius is 3 (-R 3). All files used in the example were prepared using Schrodinger Protein Preparation Wizard tool.
+
+**Help command:**
+
+iwecfp_intermolecular
+
+### 95. tshadow
+**Description:** 
+
+Compute shadow area for molecule
+
+**Author/owner:** C3/Eli Lilly and Co 
+
+**Sample 1:** 
+
+tshadow -L -G in/in.sdf
+
+**Explanation:**
+
+Compute the shadow area for the molecules in the in.sdf file. Rotate to longest distance between atoms and compute radius of gyration 
+
+**Help command:**
+
+tshadow
